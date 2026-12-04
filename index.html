@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>미소하임 Christmas Casino Night</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one phone-width column on pine-green felt under a string of Christmas lights; poker chips, holly and playing cards carry the casino-at-Christmas mood. */
+:root{
+  --felt:#08201a;
+  --felt-2:#0f3029;
+  --gold:#d6b266;
+  --ivory:#f3ecda;
+  --ink:#17140f;
+  --red:#b8322a;
+  --red-hi:#e0584f;
+  --ok:#2f9e5b;
+  --warn:#e2b72c;
+  --muted:#9fb6ac;
+  --display:'Cinzel','Nanum Myeongjo',serif;
+  --body:'Nanum Myeongjo','Noto Serif KR',serif;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(120% 60% at 50% -8%, #1b5144 0%, transparent 62%),
+    radial-gradient(90% 50% at 100% 100%, rgba(184,50,42,.18) 0%, transparent 60%),
+    var(--felt);
+  color:var(--ivory);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.65;
+  min-height:100%;
+  overflow-x:hidden;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:520px;margin:0 auto;padding:6px 16px 56px;position:relative;z-index:2}
+
+/* string of lights */
+.lights{display:flex;justify-content:space-between;padding:0 4px;height:34px;position:relative;margin:0 -4px 8px}
+.lights::before{content:"";position:absolute;left:0;right:0;top:4px;height:10px;border-top:2px solid rgba(214,178,102,.55);border-radius:50%/100% 100% 0 0}
+.lights i{width:10px;height:15px;border-radius:50% 50% 55% 55%;margin-top:11px;display:block;position:relative}
+.lights i:nth-child(3n+1){background:var(--red-hi);box-shadow:0 0 10px 2px rgba(224,88,79,.7)}
+.lights i:nth-child(3n+2){background:var(--gold);box-shadow:0 0 10px 2px rgba(214,178,102,.7)}
+.lights i:nth-child(3n){background:#4fc07f;box-shadow:0 0 10px 2px rgba(79,192,127,.65)}
+.lights i:nth-child(even){margin-top:15px}
+
+.mast{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px}
+.holly{width:44px;height:26px;flex:none}
+.eyebrow{font-family:var(--display);letter-spacing:.2em;font-size:11px;color:var(--gold);text-transform:uppercase;margin:0;line-height:1.4}
+.chips{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
+.chip{width:18px;height:18px;border-radius:50%;background:var(--red);border:2px dashed var(--ivory);box-shadow:inset 0 0 0 2px var(--red)}
+.chip.spent{background:transparent;opacity:.4;box-shadow:none}
+.pips{display:flex;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.pips li{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.14)}
+.pips li.done{background:var(--gold)}
+.pips li.now{background:var(--red-hi)}
+h1{font-family:var(--body);font-weight:800;font-size:34px;line-height:1.25;margin:4px 0 12px;text-wrap:balance}
+h2{font-family:var(--body);font-weight:800;font-size:24px;line-height:1.3;margin:2px 0 10px;text-wrap:balance}
+.stagetag{font-family:var(--display);letter-spacing:.2em;font-size:12px;color:var(--gold);margin:0}
+p{margin:0 0 12px}
+.lead{color:#dfe9e3}
+.muted{color:var(--muted);font-size:14px}
+.suits{display:flex;gap:14px;justify-content:center;font-size:20px;margin:6px 0 14px;color:var(--gold)}
+.suits .r{color:var(--red-hi)}
+.panel{background:linear-gradient(180deg,rgba(255,255,255,.035),transparent),var(--felt-2);border:1px solid rgba(214,178,102,.3);border-radius:14px;padding:16px;margin:16px 0;position:relative}
+.panel::before{content:"";position:absolute;left:16px;right:16px;top:-1px;height:3px;border-radius:0 0 3px 3px;background:repeating-linear-gradient(90deg,var(--red) 0 14px,var(--gold) 14px 20px)}
+.banner{border-radius:10px;padding:10px 14px;margin:0 0 16px;font-weight:700;font-size:15px}
+.hiddenfound{border:2px solid var(--gold);border-radius:14px;padding:14px 16px;margin:0 0 18px;text-align:center;background:linear-gradient(180deg,rgba(214,178,102,.28),rgba(214,178,102,.08));box-shadow:0 0 24px rgba(214,178,102,.35)}
+.hiddenfound h3{margin:4px 0 6px;font-family:var(--display);font-size:24px;color:var(--gold)}
+.hiddenfound p{margin:0;line-height:1.55}
+.banner.ok{background:rgba(47,158,91,.18);border:1px solid var(--ok);color:#bff0d0}
+.banner.ban{background:rgba(184,50,42,.22);border:1px solid var(--red);color:#ffd0cb}
+.banner.info{background:rgba(214,178,102,.14);border:1px solid var(--gold);color:var(--ivory)}
+.btn{background:linear-gradient(180deg,#e4c37d,var(--gold));color:#1b1608;border:0;border-radius:10px;padding:12px 20px;font-weight:800;font-size:16px;min-height:46px;box-shadow:0 2px 0 #8d6f33}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold);box-shadow:none}
+.btn.small{padding:8px 14px;min-height:38px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* playing cards */
+.card{--w:60px;width:var(--w);height:calc(var(--w)*1.4);background:var(--ivory);color:var(--ink);border-radius:calc(var(--w)*.12);position:relative;font-family:var(--display);font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.45);flex:none;user-select:none}
+.card.red{color:var(--red)}
+.card .r{position:absolute;top:calc(var(--w)*.08);left:calc(var(--w)*.1);font-size:calc(var(--w)*.28);line-height:1}
+.card .r small{display:block;font-size:.8em;line-height:1;margin-top:1px}
+.card .big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--w)*.62);padding-top:calc(var(--w)*.18)}
+.card.mini{--w:40px}
+.card.sel{outline:3px solid var(--gold);outline-offset:2px;transform:translateY(-4px)}
+.fan{display:flex;justify-content:center;margin:14px 0 8px;padding-left:18px}
+.fan .card{--w:62px;margin-left:-18px}
+.fan .card:nth-child(1){transform:rotate(-14deg) translateY(6px)}
+.fan .card:nth-child(2){transform:rotate(-7deg) translateY(1px)}
+.fan .card:nth-child(3){transform:rotate(0deg)}
+.fan .card:nth-child(4){transform:rotate(7deg) translateY(1px)}
+.fan .card:nth-child(5){transform:rotate(14deg) translateY(6px)}
+
+/* scratch pad */
+.tray{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:92px}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.slot{aspect-ratio:1/1.4;border:1.5px dashed rgba(214,178,102,.6);border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.18);padding:0;color:var(--muted);font-size:12px}
+.slot .card{--w:100%;width:100%;height:100%;box-shadow:none}
+.slot .card .r{font-size:clamp(11px,3.6vw,16px)}
+.slot .card .big{font-size:clamp(18px,7vw,32px)}
+.traybtn{width:60px;aspect-ratio:1/1.4;border:0;background:none;padding:0}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+
+/* statements */
+ol.says{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+ol.says li{display:flex;gap:12px;align-items:flex-start}
+.pl{flex:none;min-width:52px;text-align:center;padding:2px 10px;border-radius:999px;background:var(--gold);color:#1b1608;font-weight:800;font-size:14px;line-height:1.7}
+
+/* rules + records */
+ul.rules{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+ul.rules b{font-family:var(--display);color:var(--gold);width:16px}
+ul.rules button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:8px;padding:6px 8px;color:inherit;font-size:15px}
+ul.rules button:hover{border-color:rgba(214,178,102,.35)}
+ul.rules button.x{color:var(--muted);opacity:.7}
+ul.rules button.x span{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--red-hi)}
+ul.rules button.x b{color:var(--muted)}
+.recs{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.recs li{display:flex;align-items:center;gap:10px}
+.recs .plus{color:var(--muted)}
+.badge{margin-left:auto;font-weight:800;font-size:14px;padding:5px 12px;border-radius:999px}
+.badge.in{background:rgba(47,158,91,.2);color:#bff0d0;border:1px solid var(--ok)}
+.badge.out{background:rgba(184,50,42,.24);color:#ffd0cb;border:1px solid var(--red)}
+
+/* signals */
+.sig{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.sig li{display:flex;justify-content:center}
+.lamps{display:flex;gap:12px}
+.lamp{display:inline-flex;align-items:center;justify-content:center;border-radius:50%}
+.lamp.num{width:58px;height:58px;font-family:var(--display);font-weight:700;font-size:22px;border:3px solid rgba(0,0,0,.3);box-shadow:inset 0 0 0 3px rgba(255,255,255,.18)}
+.lamp.g{background:var(--ok);color:#06210f}
+.lamp.y{background:var(--warn);color:#2a2000}
+.lamp.r{background:var(--red);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin-bottom:12px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:14px;height:14px;border-radius:50%;display:inline-block}
+
+/* input */
+.entry{display:flex;gap:8px;justify-content:center;margin:6px 0 12px}
+.entry div{width:54px;height:64px;border:1.5px solid var(--gold);border-radius:10px;background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:30px;font-weight:700}
+.entry.wide div{width:auto;min-width:150px;padding:0 20px;font-family:var(--body);font-size:24px;font-weight:800}
+.pad{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.pad button{min-height:48px;border-radius:10px;border:1px solid rgba(214,178,102,.5);background:var(--felt-2);font-family:var(--display);font-size:20px;font-weight:700}
+.pad button:disabled{opacity:.25;cursor:not-allowed}
+.names{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.names button{min-height:48px;border-radius:10px;border:1px solid rgba(214,178,102,.5);background:var(--felt-2);font-size:17px;font-weight:700}
+.names button.on{background:var(--gold);color:#1b1608}
+.names button:disabled{opacity:.25;cursor:not-allowed}
+.g3slots{display:flex;gap:12px;justify-content:center;margin-bottom:14px}
+.g3slot{width:64px;height:64px;border-radius:50%;border:2px dashed rgba(214,178,102,.7);background:rgba(0,0,0,.2);color:var(--muted);font-family:var(--display);font-size:18px;padding:0}
+.g3slot.filled{border-style:solid;border-color:var(--gold);background:var(--red);color:#fff;font-size:26px;font-weight:700}
+.g3tray{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.g3chip{aspect-ratio:1;border-radius:50%;border:2px dashed var(--ivory);background:var(--red);color:#fff;font-family:var(--display);font-weight:700;font-size:16px;padding:0;box-shadow:inset 0 0 0 3px var(--red)}
+.g3chip.sel{outline:3px solid var(--gold);outline-offset:2px;transform:translateY(-3px)}
+.g3chip.used{opacity:.25}
+.wordbox{width:100%;text-align:center;font-family:var(--display);font-size:30px;letter-spacing:.3em;padding:12px 8px 12px 20px;border-radius:10px;border:1.5px solid var(--gold);background:rgba(0,0,0,.25);color:var(--ivory);text-transform:uppercase}
+.nums{display:flex;gap:6px;justify-content:center;align-items:center;margin:12px 0;flex-wrap:wrap}
+.nums span{min-width:46px;height:56px;padding:0 8px;border-radius:8px;background:var(--ivory);color:var(--ink);font-family:var(--display);font-weight:700;font-size:24px;display:flex;align-items:center;justify-content:center}
+.nums i{color:var(--gold);font-style:normal}
+.keyline{border-top:1px dashed rgba(214,178,102,.4);margin-top:14px;padding-top:12px}
+.secret{width:100%;text-align:center;font-family:var(--display);font-size:20px;letter-spacing:.2em;padding:10px;border-radius:10px;border:1px dashed rgba(214,178,102,.5);background:rgba(0,0,0,.2);color:var(--ivory);text-transform:uppercase}
+
+/* reveal */
+.reveal{text-align:center;padding:10px 0 4px}
+.detail{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:0}
+.detail dt{color:var(--gold);font-family:var(--display);letter-spacing:.14em;font-size:12px;align-self:start;padding-top:5px}
+.detail dd{margin:0;font-weight:700;font-size:17px;line-height:1.5}
+.ask{border-left:4px solid var(--red-hi);background:rgba(184,50,42,.12);border-radius:0 10px 10px 0;padding:12px 14px;margin:16px 0}
+.ask mark{background:none;color:var(--gold);font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.foot{margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;padding:6px 0}
+.deal{display:flex;gap:8px;justify-content:center;margin:16px 0 10px;perspective:900px}
+.dcard{--w:58px;width:var(--w);height:calc(var(--w)*1.4);position:relative;flex:none}
+.dcard .inner{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(180deg)}
+.dcard .back,.dcard .face{position:absolute;inset:0;border-radius:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.dcard .back{background:repeating-linear-gradient(45deg,#7a1f1a 0 6px,#5e1612 6px 12px);border:3px solid var(--ivory)}
+.dcard .face{background:var(--ivory);color:var(--ink);font-family:var(--display);font-weight:700;font-size:32px;transform:rotateY(180deg)}
+.ticket{width:100%;height:auto;border-radius:12px;display:block;margin:10px 0;background:rgba(0,0,0,.2);min-height:120px}
+
+/* ambient snow and card rain */
+.snow,.rain{position:fixed;pointer-events:none}
+.snow{top:-10px;border-radius:50%;background:#fff;opacity:.55;z-index:1;animation:drift linear infinite}
+.rain{top:-70px;width:34px;height:48px;border-radius:5px;background:var(--ivory);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:22px;z-index:50;animation:fall linear forwards}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(var(--dx),108vh)}}
+@keyframes fall{from{transform:translateY(0) rotate(0)}to{transform:translateY(115vh) rotate(var(--rot))}}
+@keyframes spread{from{transform:translateX(calc((2 - var(--i))*(100% + 8px))) rotate(calc((var(--i) - 2)*-8deg))}to{transform:none}}
+@keyframes flip{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  .fan .card{transition:transform .25s}
+  .stage{animation:rise .35s ease-out both}
+  .lights i{animation:twinkle 2.4s ease-in-out infinite}
+  .lights i:nth-child(2n){animation-delay:.6s}
+  .lights i:nth-child(3n){animation-delay:1.2s}
+  .dcard{animation:spread .8s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.1s) both}
+  .dcard .inner{animation:flip .7s ease calc(1.2s + var(--i)*.22s) both}
+  .rv{animation:fadein .9s ease 3s both}
+}
+@media (max-width:380px){
+  h1{font-size:28px}
+  .card{--w:54px}
+  .entry div{width:48px;height:58px}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="lights" id="lights" aria-hidden="true"></div>
+  <header class="mast">
+    <div class="brand">
+      <svg class="holly" viewBox="0 0 44 26" aria-hidden="true">
+        <path d="M22 14 C14 14 8 9 4 2 C13 1 20 5 22 14Z" fill="#2f9e5b"/>
+        <path d="M22 14 C30 14 36 9 40 2 C31 1 24 5 22 14Z" fill="#23824a"/>
+        <path d="M22 14 C16 18 10 19 3 16 C8 11 16 10 22 14Z" fill="#23824a"/>
+        <path d="M22 14 C28 18 34 19 41 16 C36 11 28 10 22 14Z" fill="#2f9e5b"/>
+        <circle cx="19" cy="15" r="4" fill="#d9372d"/><circle cx="25.5" cy="15.5" r="4" fill="#b8322a"/><circle cx="22" cy="20" r="4" fill="#e0584f"/>
+      </svg>
+      <p class="eyebrow">Christmas<br>Casino Night</p>
+    </div>
+    <div class="chips" id="chips" aria-label="힌트 칩"></div>
+  </header>
+  <ul class="pips" id="pips" aria-hidden="true"></ul>
+  <section id="stage" class="stage" aria-live="polite"></section>
+  <div class="foot">
+    <span class="muted">미소하임 · 12.25</span>
+    <button class="link" id="reset" type="button">처음부터 다시</button>
+  </div>
+</main>
+
+<script>
+(function(){
+  'use strict';
+
+  var NAMES={geumbi:'금비',hyeonji:'현지',giuk:'기욱',seongho:'성호',jiheon:'지헌',donghyeon:'동현',seongjae:'성재',somin:'소민'};
+  var CARDS=[
+    {id:'3h',n:3,s:'♥',red:true},
+    {id:'4c',n:4,s:'♣',red:false},
+    {id:'7d',n:7,s:'♦',red:true},
+    {id:'8s',n:8,s:'♠',red:false},
+    {id:'9s',n:9,s:'♠',red:false}
+  ];
+  var BYID={};CARDS.forEach(function(c){BYID[c.id]=c;});
+  var LINE=['9s','8s','7d','3h','4c'];
+
+  var ALL=[['geumbi','은비'],['hyeonji','연지'],['giuk','기육'],['seongho','섬호'],['jiheon','쥐헌'],['donghyeon','은현'],['seongjae','숭재'],['somin','대민']];
+  var SEAT={geumbi:3,hyeonji:5,giuk:2,seongho:6,jiheon:1,donghyeon:4,seongjae:3,somin:5};
+  var PLAYERS=[];
+  var SAYS=[
+    '숫자 9는 8♠의 바로 왼쪽에 있어.',
+    '3♥와 클로버(♣) 사이에는 카드가 정확히 1장 있어.',
+    '숫자 3은 숫자 4의 바로 왼쪽에 있어.',
+    '4♣와 8♠ 사이에는 카드가 정확히 2장 있어.',
+    '다이아(♦)는 하트(♥)보다 왼쪽에 있어.',
+    '7♦와 하트(♥)는 서로 붙어 있어.'
+  ];
+  var LIAR=2; /* index of the false statement in SAYS (1-based) */
+  var FREE=[[9,3,17,'yrr'],[22,25,6,'ryr']];
+  var G3MAX=8;
+  var CODE=[25,9,14];
+
+  var CFG={
+    1:{len:1,allowed:'123456',ans:'2'},
+    2:{len:2,allowed:'0123456789',ans:'21'},
+    3:{len:3,ans:'25-9-14'}
+  };
+  var HINTS={
+    1:'거짓말쟁이는 목록 위쪽 두 명 중에 있습니다.',
+    2:'문지기가 검사하는 두 조건 중 하나는 B(숫자의 차)입니다.',
+    3:'노랑이나 초록이 켜진 숫자는 모두 코드에 들어 있습니다. 빨간 숫자는 다시 쓰지 않아도 됩니다.',
+    4:'첫 글자는 H입니다.'
+  };
+  var BAN=[
+    '입밴. 문지기가 고개를 저었습니다.',
+    '입밴. 딜러가 카드를 거둬 갑니다.',
+    '입밴. 그 답으로는 문이 열리지 않습니다.',
+    '입밴. 칩을 다시 세어 보세요.',
+    '입밴. 마지막 기회였습니다.'
+  ];
+  var WORD='BLUFF', SECRET='BUYIN';
+  var TRIES=5, LOCKMS=30000;
+
+  var who=(function(){
+    var h=''; try{h=decodeURIComponent((location.hash||'').replace('#','')).toLowerCase();}catch(e){}
+    return NAMES[h]?{key:h,name:NAMES[h]}:{key:'guest',name:'손님'};
+  })();
+
+  var S={stage:0,nums:[],hintsLeft:1,hintsUsed:0,hinted:{},placed:[null,null,null,null,null],sel:null,
+         entry:'',tries:{},lock:{},banner:null,bonus:false,struck:{},g3:{rows:[],cur:[null,null,null],sel:null}};
+  var KEY='casino-v3-'+who.key;
+  var SEATNO=SEAT[who.key]||2;
+  (function(){
+    var idx=-1,others=[];
+    ALL.forEach(function(a,i){ if(a[0]===who.key) idx=i; });
+    var mine=idx>=0?ALL[idx][1]:'손님';
+    for(var k=1;k<ALL.length;k++){ var a=ALL[(Math.max(idx,0)+k)%ALL.length]; if(a[0]!==who.key) others.push(a[1]); }
+    var truths=SAYS.filter(function(t,i){return i!==LIAR-1;}), lie=SAYS[LIAR-1], t=0,o=0;
+    var says=[];
+    for(var seat=1;seat<=6;seat++){
+      if(seat===SEATNO){PLAYERS.push(mine);says.push(lie);}
+      else{PLAYERS.push(others[o++]);says.push(truths[t++]);}
+    }
+    SAYS=says;
+    CFG[1].ans=String(SEATNO);
+    HINTS[1]=SEATNO<=3?'거짓말쟁이는 목록 위쪽 세 명 중에 있습니다.':'거짓말쟁이는 목록 아래쪽 세 명 중에 있습니다.';
+  })();
+
+  function save(){
+    try{localStorage.setItem(KEY,JSON.stringify({stage:S.stage,nums:S.nums,hintsLeft:S.hintsLeft,hintsUsed:S.hintsUsed,hinted:S.hinted,placed:S.placed,bonus:S.bonus,struck:S.struck,g3:S.g3}));}catch(e){}
+  }
+  function load(){
+    try{
+      var raw=localStorage.getItem(KEY); if(!raw) return;
+      var d=JSON.parse(raw);
+      if(d && typeof d.stage==='number'){
+        S.stage=d.stage; S.nums=d.nums||[]; S.hintsLeft=d.hintsLeft; S.hintsUsed=d.hintsUsed||0;
+        S.hinted=d.hinted||{}; S.placed=d.placed||S.placed; S.bonus=!!d.bonus; S.struck=d.struck||{}; if(d.g3&&d.g3.rows) S.g3={rows:d.g3.rows,cur:d.g3.cur||[null,null,null],sel:null};
+      }
+    }catch(e){}
+  }
+
+  function $(id){return document.getElementById(id);}
+  function reduced(){return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;}
+  function cardHTML(c,cls){
+    return '<div class="card '+(c.red?'red ':'')+(cls||'')+'" aria-label="'+c.n+c.s+'"><span class="r">'+c.n+'<small>'+c.s+'</small></span><span class="big">'+c.s+'</span></div>';
+  }
+  function pairHTML(a,b){return cardHTML(BYID[a],'mini')+'<span class="plus">+</span>'+cardHTML(BYID[b],'mini');}
+
+  function initLights(){
+    var h=''; for(var i=0;i<18;i++){h+='<i></i>';} $('lights').innerHTML=h;
+  }
+  function initSnow(){
+    if(reduced()) return;
+    var f=document.createDocumentFragment();
+    for(var i=0;i<26;i++){
+      var d=document.createElement('span'); d.className='snow';
+      var sz=2+Math.random()*3.5; d.style.width=sz+'px'; d.style.height=sz+'px';
+      d.style.left=(Math.random()*100)+'%';
+      d.style.setProperty('--dx',((Math.random()*80)-40)+'px');
+      d.style.animationDuration=(10+Math.random()*12)+'s';
+      d.style.animationDelay=(-Math.random()*20)+'s';
+      f.appendChild(d);
+    }
+    document.body.appendChild(f);
+  }
+
+  function renderChrome(){
+    var h=''; for(var i=0;i<1;i++){h+='<span class="chip'+(i>=S.hintsLeft?' spent':'')+'"></span>';}
+    $('chips').innerHTML='힌트 칩 '+h;
+    var p=''; for(var j=1;j<=1;j++){p+='<li class="'+(S.stage>j?'done':(S.stage===j?'now':''))+'"></li>';}
+    $('pips').innerHTML=p;
+  }
+
+  function lockLeft(st){var t=S.lock[st]; return t? Math.max(0,Math.ceil((t-Date.now())/1000)):0;}
+  function triesLeft(st){return (S.tries[st]===undefined)?TRIES:S.tries[st];}
+
+  function bannerHTML(){
+    if(!S.banner) return '';
+    var b=S.banner; S.banner=null;
+    return '<div class="banner '+b.kind+'" role="status">'+b.text+'</div>';
+  }
+
+  function hintBlock(st){
+    var shown=S.hinted[st];
+    var can=S.hintsLeft>0 && !shown;
+    var h='<div class="panel" id="hintbox" '+(shown?'':'hidden')+'><p class="muted" style="margin:0">힌트 칩 사용</p><p style="margin:4px 0 0">'+(HINTS[st]||'')+'</p></div>';
+    h+='<div class="row" style="margin-top:8px"><button class="btn ghost small" id="hintbtn" type="button"'+(can?'':' disabled')+'>힌트 칩 쓰기</button><span class="muted" id="triesinfo"></span></div>';
+    return h;
+  }
+
+  function keypadHTML(st){
+    var cfg=CFG[st], d='1234567890', html='';
+    var slots=''; for(var i=0;i<cfg.len;i++){slots+='<div id="e'+i+'"></div>';}
+    html+='<div class="entry" id="entry">'+slots+'</div><div class="pad" id="pad">';
+    for(var k=0;k<d.length;k++){
+      var ch=d.charAt(k);
+      html+='<button type="button" data-k="'+ch+'"'+(cfg.allowed.indexOf(ch)<0?' disabled':'')+'>'+ch+'</button>';
+    }
+    html+='</div><div class="row" style="margin-top:12px;justify-content:space-between"><button class="btn ghost small" type="button" data-act="back">지우기</button><button class="btn" type="button" data-act="submit" id="submit">제출</button></div>';
+    return html;
+  }
+
+  function paintEntry(){
+    var cfg=CFG[S.stage]; if(!cfg||S.stage===3) return;
+    if(S.stage===1){
+      var e0=$('e0'); if(e0) e0.textContent=S.entry?PLAYERS[Number(S.entry)-1]:'';
+      var pad=$('pad'); if(pad){var bs=pad.querySelectorAll('button'); for(var j=0;j<bs.length;j++){bs[j].classList.toggle('on',bs[j].getAttribute('data-k')===S.entry);}}
+      return;
+    }
+    for(var i=0;i<cfg.len;i++){var el=$('e'+i); if(el) el.textContent=S.entry.charAt(i)||'';}
+  }
+  function paintStatus(){
+    var st=S.stage, info=$('triesinfo'); if(!info) return;
+    var left=lockLeft(st), locked=left>0;
+    if(st===3){info.textContent='';return;}
+    info.textContent=locked?('입밴 '+left+'초 남음'):('남은 기회 '+triesLeft(st)+'회');
+    var pad=$('pad');
+    if(pad){var bs=pad.querySelectorAll('button'); for(var i=0;i<bs.length;i++){
+      if(locked){bs[i].disabled=true;} else if(CFG[st]&&CFG[st].allowed){bs[i].disabled=CFG[st].allowed.indexOf(bs[i].getAttribute('data-k'))<0;}
+    }}
+    var sb=$('submit'); if(sb) sb.disabled=locked;
+  }
+
+  var timer=null;
+  function startTimer(){
+    if(timer) return;
+    timer=setInterval(function(){
+      var st=S.stage, left=lockLeft(st);
+      if(left<=0){
+        if(S.lock[st]){delete S.lock[st]; S.tries[st]=TRIES; var m=$('msg'); if(m){m.className='banner info';m.textContent='입밴이 풀렸습니다. 다시 도전하세요.';m.hidden=false;}}
+        clearInterval(timer); timer=null;
+      }
+      paintStatus();
+    },1000);
+  }
+  function showMsg(kind,text){var m=$('msg'); if(!m) return; m.className='banner '+kind; m.textContent=text; m.hidden=false;}
+
+  function render(){
+    renderChrome();
+    var st=S.stage, el=$('stage');
+    S.entry='';
+    if(st===0) el.innerHTML=introHTML();
+    else if(st===1) el.innerHTML=stage1HTML();
+    else if(st===2) el.innerHTML=stage2HTML();
+    else if(st===3) el.innerHTML=stage3HTML();
+    else if(st===4) el.innerHTML=stage4HTML();
+    else el.innerHTML=revealHTML();
+    if(st>=1&&st<=4){paintEntry();paintStatus(); if(lockLeft(st)>0) startTimer();}
+    if(st===1) paintPad();
+    if(st===3) paintG3();
+    if(st===5){drawTicket();rain();}
+  }
+
+  function introHTML(){
+    var fan=['A♠','K♥','Q♦','J♣','10♠'].map(function(t){
+      var s=t.slice(-1), n=t.slice(0,-1), red=(s==='♥'||s==='♦');
+      return cardHTML({n:n,s:s,red:red});
+    }).join('');
+    return ''+
+      '<p class="stagetag">딜러의 봉인</p>'+
+      '<h1>'+who.name+'님께</h1>'+
+      '<div class="suits" aria-hidden="true"><span>♠</span><span class="r">♥</span><span class="r">♦</span><span>♣</span></div>'+
+      '<div class="fan" aria-hidden="true">'+fan+'</div>'+
+      '<p class="lead">딜러의 기록이 한 줄 바뀌었습니다. 문제 하나만 풀면 봉인이 풀립니다.</p>'+
+      '<div class="panel"><p style="margin:0">기회는 5번입니다. 틀리면 입밴이고, 5번 틀리면 30초 동안 입장할 수 없습니다. 힌트 칩은 1개입니다.</p></div>'+
+      '<button class="btn" type="button" data-act="start">문제 시작</button>';
+  }
+
+  function stage1HTML(){
+    var li=SAYS.map(function(t,i){return '<li><span class="pl">'+PLAYERS[i]+'</span><span>'+t+'</span></li>';}).join('');
+    var nameBtns=PLAYERS.map(function(n,i){return '<button type="button" data-k="'+(i+1)+'">'+n+'</button>';}).join('');
+    return ''+
+      bannerHTML()+
+      '<p class="stagetag">딜러의 질문</p><h2>거짓말쟁이 찾기</h2>'+
+      '<p class="lead">카드 5장을 왼쪽에서 오른쪽으로 한 줄로 세웠습니다. 플레이어 6명이 한 마디씩 했고, 거짓말쟁이는 정확히 한 명입니다.</p>'+
+      '<div class="panel"><p class="muted" style="margin:0 0 8px">메모판. 카드를 누르고 칸을 눌러 줄을 세워 보세요.</p>'+
+        '<div class="tray" id="tray"></div><div class="slots" id="slots"></div>'+
+        '<div class="axis"><span>왼쪽</span><span>오른쪽</span></div></div>'+
+      '<div class="panel"><ol class="says">'+li+'</ol></div>'+
+      '<p><b>거짓말쟁이는 누구일까요?</b></p>'+
+      '<div class="banner info" id="msg" hidden></div>'+
+      '<div class="entry wide" id="entry"><div id="e0"></div></div>'+
+      '<div class="names" id="pad">'+nameBtns+'</div>'+
+      '<div class="row" style="margin-top:12px;justify-content:space-between"><button class="btn ghost small" type="button" data-act="back">지우기</button><button class="btn" type="button" data-act="submit" id="submit">제출</button></div>'+
+      hintBlock(1);
+  }
+
+  var RULES=[['A','두 카드의 색이 다르다'],['B','두 숫자의 차가 3 이상이다'],['C','두 숫자가 모두 짝수다'],['D','두 숫자의 합이 12 이상이다'],['E','두 카드의 문양이 서로 다르다'],['F','둘 중 하나는 빨간 카드(♥♦)다']];
+  function rulesHTML(){
+    return RULES.map(function(r){
+      return '<li><button type="button" data-rule="'+r[0]+'" class="'+(S.struck[r[0]]?'x':'')+'" aria-pressed="'+(S.struck[r[0]]?'true':'false')+'"><b>'+r[0]+'</b><span>'+r[1]+'</span></button></li>';
+    }).join('');
+  }
+
+  function stage2HTML(){
+    var recs=[['3h','8s',true],['3h','9s',true],['7d','9s',false],['4c','8s',true]];
+    var rows=recs.map(function(r){
+      return '<li>'+pairHTML(r[0],r[1])+'<span class="badge '+(r[2]?'in':'out')+'">'+(r[2]?'입장':'입밴')+'</span></li>';
+    }).join('');
+    var fixed=LINE.map(function(id){return cardHTML(BYID[id],'mini');}).join('');
+    return ''+
+      bannerHTML()+
+      '<p class="stagetag">두 번째 문제</p><h2>VIP 게이트</h2>'+
+      '<p class="lead">문지기는 아래 여섯 조건 중 정확히 두 개만 검사합니다. 두 카드가 두 조건을 모두 만족해야 입장입니다.</p>'+
+      '<div class="panel"><p class="muted" style="margin:0 0 8px">조건을 누르면 가운데 줄이 그어집니다. 다시 누르면 지워집니다.</p><ul class="rules" id="rules">'+rulesHTML()+'</ul></div>'+
+      '<div class="panel"><p class="muted" style="margin:0 0 10px">검사 기록</p><ul class="recs">'+rows+'</ul></div>'+
+      '<div class="panel"><p class="muted" style="margin:0 0 8px">첫 번째 문제에서 확정된 카드 줄 (왼쪽 → 오른쪽)</p><div class="row" style="gap:8px">'+fixed+'</div></div>'+
+      '<div class="ask"><p style="margin:0">위 카드 줄에서 <mark>바로 옆에 붙어 있는 이웃한 두 장</mark> 중 입장하는 한 쌍을 찾으세요. 그 두 숫자의 <b>곱</b>은 얼마일까요?</p><p class="muted" style="margin:6px 0 0">사이에 다른 카드가 끼어 있으면 이웃이 아닙니다.</p></div>'+
+      '<div class="banner info" id="msg" hidden style="margin-top:14px"></div>'+
+      keypadHTML(2)+hintBlock(2);
+  }
+
+  var LAMPNAME={g:'초록',y:'노랑',r:'빨강'};
+  function lampRow(c){
+    var lamps='';
+    for(var i=0;i<3;i++){lamps+='<span class="lamp num '+c[3].charAt(i)+'" aria-label="'+c[i]+' '+LAMPNAME[c[3].charAt(i)]+'">'+c[i]+'</span>';}
+    return '<li><div class="lamps">'+lamps+'</div></li>';
+  }
+  function g3Feedback(g){
+    var o='';
+    for(var i=0;i<3;i++){o+=(g[i]===CODE[i])?'g':(CODE.indexOf(g[i])>=0?'y':'r');}
+    return o;
+  }
+  function stage3HTML(){
+    return ''+
+      bannerHTML()+
+      '<p class="stagetag">세 번째 문제</p><h2>포커 신호등</h2>'+
+      '<p class="lead">딜러가 1~26 중 서로 다른 숫자 3개로 코드를 정했습니다. 숫자 칩 3개를 순서대로 놓고 결과를 확인하세요. 기회는 <b>'+G3MAX+'번</b>입니다.</p>'+
+      '<div class="panel"><div class="legend">'+
+        '<span><i style="background:var(--ok)"></i>초록: 숫자도 자리도 맞음</span>'+
+        '<span><i style="background:var(--warn)"></i>노랑: 숫자는 맞지만 자리가 틀림</span>'+
+        '<span><i style="background:var(--red)"></i>빨강: 코드에 없는 숫자</span></div>'+
+      '<p class="muted" style="margin:0 0 8px">딜러가 미리 던져 본 두 번</p>'+
+      '<ul class="sig" id="freerows">'+FREE.map(lampRow).join('')+'</ul>'+
+      '<p class="muted" style="margin:14px 0 8px" id="g3log"></p>'+
+      '<ul class="sig" id="myrows"></ul></div>'+
+      '<div class="panel"><p class="muted" style="margin:0 0 8px">칩을 누르고 칸을 눌러 놓으세요. 놓은 칩을 누르면 빠집니다.</p>'+
+        '<div class="g3slots" id="g3slots"></div><div class="g3tray" id="g3tray"></div>'+
+        '<div class="row" style="margin-top:12px;justify-content:space-between"><button class="btn ghost small" type="button" data-act="g3clear">비우기</button><button class="btn" type="button" data-act="g3go" id="g3go">결과 보기</button></div></div>'+
+      '<div class="banner info" id="msg" hidden></div>'+
+      hintBlock(3);
+  }
+  function paintG3(){
+    var sl=$('g3slots'), tr=$('g3tray'); if(!sl||!tr) return;
+    var g=S.g3, inUse={}; g.cur.forEach(function(n){if(n) inUse[n]=1;});
+    sl.innerHTML=g.cur.map(function(n,i){
+      return '<button type="button" class="g3slot'+(n?' filled':'')+'" data-g3slot="'+i+'" aria-label="'+(i+1)+'번째 칸">'+(n||(i+1))+'</button>';
+    }).join('');
+    var h=''; for(var n=1;n<=26;n++){
+      var used=inUse[n]?' used':'', on=(g.sel===n)?' sel':'';
+      h+='<button type="button" class="g3chip'+on+used+'" data-g3chip="'+n+'"'+(inUse[n]?' disabled':'')+'>'+n+'</button>';
+    }
+    tr.innerHTML=h;
+    $('myrows').innerHTML=g.rows.map(lampRow).join('');
+    $('g3log').textContent='내가 던진 결과 · 남은 기회 '+(G3MAX-g.rows.length)+'번';
+    var go=$('g3go'); if(go) go.disabled=g.cur.some(function(n){return !n;});
+  }
+  function g3Go(){
+    var g=S.g3; if(g.cur.some(function(n){return !n;})) return;
+    var guess=g.cur.slice();
+    if(guess.join('-')===CODE.join('-')){ correctStage(3,CODE.slice(),'입장 허가. 마지막 문이 열렸습니다.'); return; }
+    var fb=g3Feedback(guess);
+    g.rows.push([guess[0],guess[1],guess[2],fb]); g.cur=[null,null,null]; g.sel=null;
+    if(g.rows.length>=G3MAX){
+      g.rows=[]; save(); paintG3();
+      showMsg('ban','입밴. 기회 '+G3MAX+'번을 모두 썼습니다. 딜러가 신호등을 처음 상태로 되돌렸습니다.');
+      return;
+    }
+    save(); paintG3();
+    showMsg('info','신호등이 켜졌습니다. 색을 보고 다음 칩을 놓아 보세요.');
+  }
+
+  function stage4HTML(){
+    var nums=S.nums.map(function(n){return '<span>'+n+'</span>';}).join('<i>→</i>');
+    var can=S.hintsLeft>0 && !S.hinted[4];
+    var shown=S.hinted[4];
+    return ''+
+      bannerHTML()+
+      '<p class="stagetag">마지막</p><h2>딜러의 봉인</h2>'+
+      '<p class="lead">세 문제에서 숫자 다섯 개를 얻었습니다. 초대장 종이 구석에 열쇠표가 있습니다. 숫자를 글자로 바꿔 영어 단어를 입력하세요.</p>'+
+      '<div class="nums" aria-label="얻은 숫자">'+nums+'</div>'+
+      '<div class="banner info" id="msg" hidden></div>'+
+      '<input class="wordbox" id="word" type="text" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="영어 단어 5글자" placeholder="_ _ _ _ _">'+
+      '<div class="row" style="margin-top:12px;justify-content:space-between"><button class="btn ghost small" id="hintbtn" type="button"'+(can?'':' disabled')+'>힌트 칩 쓰기</button><button class="btn" type="button" data-act="word" id="submit">봉인 풀기</button></div>'+
+      '<div class="panel" id="hintbox" '+(shown?'':'hidden')+'><p class="muted" style="margin:0">힌트 칩 사용</p><p style="margin:4px 0 0">'+HINTS[4]+'</p></div>'+
+      '<p class="muted" id="triesinfo"></p>';
+  }
+
+  function bonusHTML(){
+    if(!S.bonus) return '';
+    return '<div class="hiddenfound" role="status"><p class="stagetag" style="margin:0">HIDDEN CLEAR</p>'+
+      '<h3>히든 정답 발견!</h3>'+
+      '<p>숨은 단어 <b>BUY-IN</b>을 찾아냈습니다. 당일 <b>바이인 기회 한 번 더</b>를 드립니다. 입장권에 도장이 찍혔으니 딜러에게 보여주세요.</p></div>';
+  }
+  function revealHTML(){
+    var letters=WORD.split('').map(function(ch,i){
+      return '<div class="dcard" style="--i:'+i+'"><div class="inner"><div class="back"></div><div class="face">'+ch+'</div></div></div>';
+    }).join('');
+    return ''+
+      '<div class="reveal"><p class="stagetag">봉인 해제</p><p class="lead rv" style="margin:0 0 14px">저런~ 거짓말쟁이는 <b>'+PLAYERS[SEATNO-1]+'</b>.. 바로 당신이었습니다.</p>'+
+      '<div class="deal" id="deal" aria-label="'+WORD+'">'+letters+'</div>'+
+      '<h2 class="rv">블러핑은 테이블에서 보여주세요</h2></div>'+
+      '<div class="panel rv"><dl class="detail">'+
+        '<dt>DATE</dt><dd>12월 25일 금요일 13시</dd>'+
+        '<dt>PLACE</dt><dd>미소하임 2동 401호</dd>'+
+        '<dt>ADDRESS</dt><dd>경기도 성남시 중원구 광명로110번길 22</dd>'+
+      '</dl></div>'+
+      '<div class="rv"><p class="stagetag">입장권</p>'+
+      '<img id="ticket" class="ticket" alt="'+who.name+'님의 입장권" width="1200" height="520">'+
+      '<p class="muted" id="ticketnote">입장권을 만드는 중입니다.</p>'+
+      '</div>';
+  }
+
+  function drawTicket(){
+    var img=$('ticket'); if(!img) return;
+    var W=1200,H=520;
+    function paint(){
+      try{
+        var cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+        var g=cv.getContext('2d');
+        g.fillStyle='#08201a'; g.fillRect(0,0,W,H);
+        var gr=g.createRadialGradient(300,0,40,300,0,760);
+        gr.addColorStop(0,'#1d5547'); gr.addColorStop(1,'#08201a');
+        g.fillStyle=gr; g.fillRect(0,0,W,H);
+        g.fillStyle='#b8322a'; g.fillRect(900,0,300,16); g.fillRect(900,H-16,300,16);
+        g.strokeStyle='#d6b266'; g.lineWidth=4; g.strokeRect(22,22,W-44,H-44);
+        g.lineWidth=1.5; g.strokeRect(34,34,W-68,H-68);
+        g.setLineDash([10,10]); g.beginPath(); g.moveTo(900,34); g.lineTo(900,H-34); g.stroke(); g.setLineDash([]);
+        g.globalCompositeOperation='destination-out';
+        g.beginPath(); g.arc(900,0,28,0,Math.PI*2); g.fill();
+        g.beginPath(); g.arc(900,H,28,0,Math.PI*2); g.fill();
+        g.globalCompositeOperation='source-over';
+        g.textBaseline='alphabetic'; g.textAlign='left';
+        g.fillStyle='#d6b266'; g.font='700 24px Cinzel, serif';
+        g.fillText('CHRISTMAS CASINO NIGHT',72,88);
+        g.fillStyle='#f3ecda'; g.font='700 88px Cinzel, serif';
+        g.fillText('ADMIT ONE',72,182);
+        g.font='800 52px "Nanum Myeongjo", serif';
+        g.fillText(who.name+' 님',72,262);
+        var rows=[['DATE','12월 25일 금요일 13시'],['PLACE','미소하임 2동 401호'],['ADDRESS','경기도 성남시 중원구 광명로110번길 22']];
+        rows.forEach(function(r,i){
+          var y=330+i*52;
+          g.fillStyle='#d6b266'; g.font='700 22px Cinzel, serif'; g.fillText(r[0],72,y);
+          g.fillStyle='#f3ecda'; g.font=(i===2?'800 27px':'800 31px')+' "Nanum Myeongjo", serif'; g.fillText(r[1],228,y+2);
+        });
+        g.textAlign='center';
+        g.fillStyle='#d6b266'; g.font='700 46px Cinzel, serif'; g.fillText(WORD,1032,170);
+        var suits=[['♠','#f3ecda'],['♥','#e0584f'],['♦','#e0584f'],['♣','#f3ecda']];
+        suits.forEach(function(x,i){g.fillStyle=x[1]; g.font='700 52px serif'; g.fillText(x[0],948+i*56,262);});
+        g.fillStyle='#f3ecda'; g.font='700 54px Cinzel, serif'; g.fillText('12.25',1032,360);
+        g.fillStyle='#9fb6ac'; g.font='700 22px Cinzel, serif'; g.fillText('2026',1032,402);
+        if(S.bonus){
+          g.save(); g.translate(1032,452); g.rotate(-0.08);
+          g.strokeStyle='#e0584f'; g.lineWidth=4; g.strokeRect(-110,-30,220,52);
+          g.fillStyle='#e0584f'; g.font='700 30px Cinzel, serif'; g.fillText('+1 BUY-IN',0,8);
+          g.restore();
+        }
+        img.src=cv.toDataURL('image/png');
+        var n=$('ticketnote'); if(n) n.textContent='이미지를 길게 눌러 사진에 저장하세요.';
+      }catch(e){
+        var n2=$('ticketnote'); if(n2) n2.textContent='입장권 이미지를 만들지 못했습니다. 이 화면을 캡처해 두세요.';
+      }
+    }
+    var loads=[];
+    try{ if(document.fonts&&document.fonts.load){loads=[document.fonts.load('700 24px Cinzel'),document.fonts.load('800 32px "Nanum Myeongjo"')];} }catch(e){}
+    var done=false; function go(){ if(done) return; done=true; paint(); }
+    if(loads.length){ Promise.all(loads).then(go,go); setTimeout(go,2500); } else go();
+  }
+
+  function rain(){
+    if(reduced()) return;
+    var suits=['♠','♥','♦','♣'], box=document.createDocumentFragment(), made=[];
+    for(var i=0;i<22;i++){
+      var c=document.createElement('span'); c.className='rain'; c.textContent=suits[i%4];
+      if(i%4===1||i%4===2) c.style.color='#b8322a';
+      c.style.left=(Math.random()*94)+'%';
+      c.style.setProperty('--rot',((Math.random()*720)-360)+'deg');
+      c.style.animationDuration=(2.6+Math.random()*2.2)+'s';
+      c.style.animationDelay=(Math.random()*1.4)+'s';
+      box.appendChild(c); made.push(c);
+    }
+    document.body.appendChild(box);
+    setTimeout(function(){made.forEach(function(c){if(c.parentNode) c.parentNode.removeChild(c);});},7500);
+  }
+
+  function paintPad(){
+    var tray=$('tray'), slots=$('slots'); if(!tray||!slots) return;
+    var inUse={}; S.placed.forEach(function(id){if(id) inUse[id]=1;});
+    tray.innerHTML=CARDS.filter(function(c){return !inUse[c.id];}).map(function(c){
+      return '<button type="button" class="traybtn" data-tray="'+c.id+'">'+cardHTML(c,S.sel===c.id?'sel':'')+'</button>';
+    }).join('');
+    slots.innerHTML=S.placed.map(function(id,i){
+      return '<button type="button" class="slot" data-slot="'+i+'" aria-label="'+(i+1)+'번째 칸">'+(id?cardHTML(BYID[id]):(i+1))+'</button>';
+    }).join('');
+  }
+
+  function failMsg(st,text){
+    S.tries[st]=triesLeft(st)-1;
+    if(S.tries[st]<=0){
+      S.lock[st]=Date.now()+LOCKMS;
+      showMsg('ban','입밴. 5번 틀렸습니다. 30초 동안 입장할 수 없습니다.');
+      startTimer();
+    } else {
+      showMsg('ban',text||BAN[Math.max(0,Math.min(BAN.length-1,TRIES-1-S.tries[st]))]);
+    }
+    paintStatus();
+  }
+  function correctStage(st,add,bannerText){
+    add.forEach(function(n){S.nums.push(n);});
+    S.stage=st+1;
+    S.banner={kind:'ok',text:bannerText||'입장 허가. 다음 문이 열렸습니다.'};
+    save(); render(); window.scrollTo(0,0);
+  }
+  function submitNumber(){
+    var st=S.stage; if(lockLeft(st)>0) return;
+    var cfg=CFG[st]; if(!cfg) return;
+    if(S.entry.length<cfg.len){showMsg('info','숫자를 모두 입력하세요.');return;}
+    if(S.entry===cfg.ans){
+      if(st===1){ S.stage=5; save(); render(); window.scrollTo(0,0); }
+      else if(st===2) correctStage(2,[21],'입장한 한 쌍은 7♦와 3♥였습니다. 곱 21을 얻었습니다.');
+    } else { failMsg(st); S.entry=''; paintEntry(); }
+  }
+  function submitWord(){
+    var st=4; if(lockLeft(st)>0) return;
+    var v=($('word').value||'').trim().toUpperCase();
+    if(v.length<5){showMsg('info','5글자를 입력하세요.');return;}
+    if(v===SECRET){ S.bonus=true; S.stage=5; save(); render(); window.scrollTo(0,0); }
+    else if(v===WORD){ S.stage=5; save(); render(); window.scrollTo(0,0); }
+    else { failMsg(4,'입밴. 열쇠가 맞지 않습니다. 딜러가 문을 열어주지 않아요.'); }
+  }
+  function submitSecret(){
+    var v=($('secret').value||'').trim().toUpperCase(), m=$('smsg'); if(!m) return;
+    if(v===SECRET){
+      S.bonus=true; save();
+      m.className='banner ok'; m.hidden=false;
+      m.textContent='숨은 단어를 찾았습니다. BUY-IN 한 번 더. 당일 딜러에게 이 입장권을 보여주세요.';
+      var bb=$('bonusbox'); if(bb) bb.innerHTML=bonusHTML();
+      drawTicket(); rain(); window.scrollTo(0,0);
+    } else {
+      m.className='banner ban'; m.hidden=false;
+      m.textContent='입밴. 그 단어는 아닙니다.';
+    }
+  }
+
+  function useHint(){
+    var st=S.stage; if(S.hintsLeft<=0||S.hinted[st]) return;
+    S.hintsLeft--; S.hintsUsed++; S.hinted[st]=true; save();
+    var hb=$('hintbox'); if(hb) hb.hidden=false;
+    var b=$('hintbtn'); if(b) b.disabled=true;
+    renderChrome();
+  }
+
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('button'); if(!t) return;
+    if(t.id==='reset'){
+      try{localStorage.removeItem(KEY);}catch(x){}
+      S={stage:0,nums:[],hintsLeft:1,hintsUsed:0,hinted:{},placed:[null,null,null,null,null],sel:null,entry:'',tries:{},lock:{},banner:null,bonus:false,struck:{},g3:{rows:[],cur:[null,null,null],sel:null}};
+      render(); return;
+    }
+    if(t.id==='hintbtn'){useHint();return;}
+    var act=t.getAttribute('data-act');
+    if(act==='start'){S.stage=1;save();render();return;}
+    if(act==='submit'){submitNumber();return;}
+    if(act==='g3go'){g3Go();return;}
+    if(act==='g3clear'){S.g3.cur=[null,null,null];S.g3.sel=null;save();paintG3();return;}
+    if(act==='word'){submitWord();return;}
+    if(act==='secret'){submitSecret();return;}
+    if(act==='back'){S.entry=S.entry.slice(0,-1);paintEntry();return;}
+    var k=t.getAttribute('data-k');
+    if(k!==null && CFG[S.stage] && S.stage!==3 && lockLeft(S.stage)===0){
+      var cfg=CFG[S.stage];
+      if(cfg.len===1) S.entry=k; else if(S.entry.length<cfg.len) S.entry+=k;
+      paintEntry(); return;
+    }
+    var ru=t.getAttribute('data-rule');
+    if(ru){S.struck[ru]=!S.struck[ru]; save(); var rl=$('rules'); if(rl) rl.innerHTML=rulesHTML(); return;}
+    var gc=t.getAttribute('data-g3chip');
+    if(gc){var gn=Number(gc); S.g3.sel=(S.g3.sel===gn)?null:gn; paintG3(); return;}
+    var gs=t.getAttribute('data-g3slot');
+    if(gs!==null){
+      var gi=Number(gs);
+      if(S.g3.sel){S.g3.cur[gi]=S.g3.sel;S.g3.sel=null;}
+      else if(S.g3.cur[gi]){S.g3.cur[gi]=null;}
+      save(); paintG3(); return;
+    }
+    var tr=t.getAttribute('data-tray');
+    if(tr){S.sel=(S.sel===tr)?null:tr;paintPad();return;}
+    var sl=t.getAttribute('data-slot');
+    if(sl!==null){
+      var i=Number(sl);
+      if(S.sel){ S.placed[i]=S.sel; S.sel=null; }
+      else if(S.placed[i]){ S.placed[i]=null; }
+      save(); paintPad(); return;
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Enter') return;
+    var a=document.activeElement; if(!a) return;
+    if(S.stage===4 && a.id==='word') submitWord();
+    else if(S.stage===5 && a.id==='secret') submitSecret();
+  });
+  window.addEventListener('hashchange',function(){location.reload();});
+
+  load();
+  initLights();
+  initSnow();
+  render();
+})();
+</script>
+</body>
+</html>
