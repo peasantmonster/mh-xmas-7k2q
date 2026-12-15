@@ -199,6 +199,8 @@ ul.rules button.x b{color:var(--muted)}
 @keyframes fall{from{transform:translateY(0) rotate(0)}to{transform:translateY(115vh) rotate(var(--rot))}}
 @keyframes spread{from{transform:translateX(calc((2 - var(--i))*(100% + 8px))) rotate(calc((var(--i) - 2)*-8deg))}to{transform:none}}
 @keyframes flip{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
+.who{font-size:clamp(23px,6.6vw,30px);line-height:1.6;font-weight:700;text-wrap:balance}
+.who .nm{font-size:1.35em;color:var(--gold)}
 .nm .mc{position:relative;display:inline-block}
 .nm .mn{position:absolute;left:0;top:0;opacity:1}
 .nm .mo{opacity:0}
@@ -878,9 +880,9 @@ ul.rules button.x b{color:var(--muted)}
       return '<div class="dcard" style="--i:'+i+'"><div class="inner"><div class="back"></div><div class="face">'+ch+'</div></div></div>';
     }).join('');
     return ''+
-      '<div class="reveal"><p class="stagetag">봉인 해제</p><p class="lead rv" style="margin:0 0 14px">저런~ 거짓말쟁이는 <b class="nm">'+morphName(PLAYERS[SEATNO-1],who.name)+'</b>.. 바로 당신이었습니다.</p>'+
+      '<div class="reveal"><p class="stagetag">봉인 해제</p><p class="lead rv who" style="margin:0 0 18px">저런~ 거짓말쟁이는 <b class="nm">'+morphName(PLAYERS[SEATNO-1],who.name)+'</b>.. 바로 당신이었습니다.</p>'+
       '<div class="deal" id="deal" aria-label="'+WORD+'">'+letters+'</div>'+
-      '<h2 class="rv">블러핑은 테이블에서 보여주세요</h2></div>'+
+      '<h2 class="rv" style="font-size:16px;font-weight:700">블러핑은 테이블에서 보여주세요</h2></div>'+
       '<div class="panel rv"><dl class="detail">'+
         '<dt>DATE</dt><dd>12월 25일 금요일 13시</dd>'+
         '<dt>PLACE</dt><dd>미소하임 2동 401호</dd>'+
