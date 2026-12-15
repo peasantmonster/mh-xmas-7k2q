@@ -391,9 +391,10 @@ ul.rules button.x b{color:var(--muted)}
   var SEATNO=SEAT[who.key]||2;
   (function(){
     var idx=-1,others=[];
-    ALL.forEach(function(a,i){ if(a[0]===who.key) idx=i; });
-    var mine=idx>=0?ALL[idx][1]:'손님';
-    for(var k=1;k<ALL.length;k++){ var a=ALL[(Math.max(idx,0)+k)%ALL.length]; if(a[0]!==who.key) others.push(a[1]); }
+    var SIX=ALL.filter(function(a){return a[0]!=='seongho'&&a[0]!=='somin';});
+    SIX.forEach(function(a,i){ if(a[0]===who.key) idx=i; });
+    var mine=idx>=0?SIX[idx][1]:'손님';
+    for(var k=1;k<SIX.length;k++){ var a=SIX[(Math.max(idx,0)+k)%SIX.length]; if(a[0]!==who.key) others.push(a[1]); }
     var truths=SAYS.filter(function(t,i){return i!==LIAR-1;}), lie=SAYS[LIAR-1], t=0,o=0;
     var says=[];
     for(var seat=1;seat<=6;seat++){
@@ -731,7 +732,7 @@ ul.rules button.x b{color:var(--muted)}
     return ''+
       bannerHTML()+
       '<p class="stagetag">딜러의 질문</p><h2>거짓말쟁이 찾기</h2>'+
-      '<p class="lead">카드 5장을 왼쪽에서 오른쪽으로 한 줄로 세웠습니다. 플레이어 6명이 한 마디씩 했고, 거짓말쟁이는 정확히 한 명입니다.</p>'+
+      '<p class="lead">카드 5장을 왼쪽에서 오른쪽으로 한 줄로 세웠습니다. 플레이어 6명이 한 마디씩 했습니다. 이 중 5명은 무조건 참을 말하고, 딱 한 명만 거짓말을 했습니다.</p>'+
       '<div class="panel"><p class="muted" style="margin:0 0 8px">메모판. 카드를 누르고 칸을 눌러 줄을 세워 보세요.</p>'+
         '<div class="tray" id="tray"></div><div class="slots" id="slots"></div>'+
         '<div class="axis"><span>왼쪽</span><span>오른쪽</span></div></div>'+
