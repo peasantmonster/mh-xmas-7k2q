@@ -594,8 +594,8 @@ ul.rules button.x b{color:var(--muted)}
     donghyeon:{h:201,s:.95,l:.12,lm:1.1,t:'gold'},
     jiheon:{h:226,s:.85,l:-.02,lm:1,t:'silver'},
     seongjae:{h:100,s:.6,l:.24,lm:1.1,t:'silver'},
-    hyeonji:{h:51,s:1,l:.30,lm:1.15,t:'gold'},
-    giuk:{h:19,s:.7,l:.18,lm:1.1,t:'silver'}
+    hyeonji:{h:51,s:1,l:.30,lm:1.15,t:'brown'},
+    giuk:{h:24,s:.5,l:-.04,lm:.85,t:'silver'}
   };
   function opTint(el){
     var cfg=OP_WAX[who.key]; if(!cfg) return;
@@ -620,6 +620,8 @@ ul.rules button.x b{color:var(--muted)}
             h=cfg.h/360;s=Math.min(1,s*cfg.s*1.25);l=Math.max(0,Math.min(1,l*cfg.lm+cfg.l));
           }else if(cfg.t==='silver'&&h>=26&&h<=80){
             s=s*.08;l=Math.min(1,l*1.08+.04);h=h/360;
+          }else if(cfg.t==='brown'&&h>=26&&h<=80&&s>.08){
+            s=.7;l=Math.max(.06,l*.32);h=28;
           }else if(cfg.t==='gold'&&h>=26&&h<=80&&s>.08){
             s=Math.min(1,s*1.6+.15);l=l*.92;h=43;
           }else continue;
