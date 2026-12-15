@@ -199,6 +199,17 @@ ul.rules button.x b{color:var(--muted)}
 @keyframes fall{from{transform:translateY(0) rotate(0)}to{transform:translateY(115vh) rotate(var(--rot))}}
 @keyframes spread{from{transform:translateX(calc((2 - var(--i))*(100% + 8px))) rotate(calc((var(--i) - 2)*-8deg))}to{transform:none}}
 @keyframes flip{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
+.nm .mc{position:relative;display:inline-block}
+.nm .mn{position:absolute;left:0;top:0;opacity:1}
+.nm .mo{opacity:0}
+@keyframes mnIn{from{opacity:0}to{opacity:1}}
+@keyframes moOut{from{opacity:1}to{opacity:0}}
+@keyframes nmglow{0%,100%{text-shadow:none}45%{text-shadow:0 0 12px var(--gold),0 0 26px var(--gold)}}
+@media (prefers-reduced-motion:no-preference){
+  .nm .mn{opacity:0;animation:mnIn .8s ease 4.2s both}
+  .nm .mo{opacity:1;animation:moOut 1.3s ease 5.2s both}
+  .nm{animation:nmglow 1.8s ease 5.2s both}
+}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.45}}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -854,12 +865,20 @@ ul.rules button.x b{color:var(--muted)}
     o+='<text x="266" y="155" text-anchor="end" font-size="15" font-weight="800" fill="#f3ecda">미소하임 2동</text>';
     return o+'</svg>';
   }
+  function morphName(a,b){
+    if(!a||!b||a.length!==b.length||a===b) return b||a||'';
+    var o='';
+    for(var i=0;i<a.length;i++){
+      o+=(a.charAt(i)===b.charAt(i))?b.charAt(i):'<span class="mc"><span class="mo">'+a.charAt(i)+'</span><span class="mn">'+b.charAt(i)+'</span></span>';
+    }
+    return o;
+  }
   function revealHTML(){
     var letters=WORD.split('').map(function(ch,i){
       return '<div class="dcard" style="--i:'+i+'"><div class="inner"><div class="back"></div><div class="face">'+ch+'</div></div></div>';
     }).join('');
     return ''+
-      '<div class="reveal"><p class="stagetag">봉인 해제</p><p class="lead rv" style="margin:0 0 14px">저런~ 거짓말쟁이는 <b>'+PLAYERS[SEATNO-1]+'</b>.. 바로 당신이었습니다.</p>'+
+      '<div class="reveal"><p class="stagetag">봉인 해제</p><p class="lead rv" style="margin:0 0 14px">저런~ 거짓말쟁이는 <b class="nm">'+morphName(PLAYERS[SEATNO-1],who.name)+'</b>.. 바로 당신이었습니다.</p>'+
       '<div class="deal" id="deal" aria-label="'+WORD+'">'+letters+'</div>'+
       '<h2 class="rv">블러핑은 테이블에서 보여주세요</h2></div>'+
       '<div class="panel rv"><dl class="detail">'+
