@@ -291,6 +291,14 @@ ul.rules button.x b{color:var(--muted)}
   .op-scene,.op-hint,.op-candle,.op-candle b,.foil{animation:none}
   .op-flap,.op-card,.op-seal i,.op-t,#op{transition:none!important}
 }
+.gift{display:flex;align-items:center;gap:14px}
+.giftbox{flex:0 0 84px;width:84px;height:84px;color:var(--gold);overflow:visible}
+.giftbox .lid{transform-box:fill-box;transform-origin:50% 100%;animation:lidwig 3.6s ease-in-out infinite}
+.giftbox .q{transform-box:fill-box;transform-origin:50% 50%;animation:qpulse 3.6s ease-in-out infinite}
+.gifttxt{flex:1;min-width:0}
+@keyframes lidwig{0%,62%,100%{transform:translateY(0) rotate(0)}70%{transform:translateY(-8px) rotate(-6deg)}78%{transform:translateY(-3px) rotate(3deg)}86%{transform:translateY(-6px) rotate(-3deg)}94%{transform:translateY(0) rotate(0)}}
+@keyframes qpulse{0%,62%,100%{opacity:.85;transform:scale(1)}78%{opacity:1;transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.giftbox .lid,.giftbox .q{animation:none}}
 </style>
 </head>
 <body>
@@ -968,9 +976,13 @@ ul.rules button.x b{color:var(--muted)}
         '<dt>PLACE</dt><dd>미소하임 2동 401호</dd>'+
         '<dt>ADDRESS</dt><dd>경기도 성남시 중원구 광명로110번길 22</dd>'+
       '</dl></div>'+
-      '<div class="panel rv gift"><p class="stagetag" style="margin:0 0 8px">준비물</p>'+
+      '<div class="panel rv gift"><svg class="giftbox" viewBox="0 0 120 120" aria-hidden="true">'+
+        '<g class="lid"><rect x="16" y="38" width="88" height="20" rx="4" fill="#1b3558" stroke="currentColor" stroke-width="2.5"/><path d="M60 38 C44 14 24 22 36 34 C42 40 54 38 60 38 Z" fill="currentColor"/><path d="M60 38 C76 14 96 22 84 34 C78 40 66 38 60 38 Z" fill="currentColor"/><circle cx="60" cy="38" r="6" fill="#f6d98a"/></g>'+
+        '<rect x="24" y="58" width="72" height="52" rx="4" fill="#142a47" stroke="currentColor" stroke-width="2.5"/>'+
+        '<text class="q" x="60" y="98" text-anchor="middle" font-size="40" font-weight="800" fill="currentColor" font-family="Cinzel,serif">?</text></svg>'+
+        '<div class="gifttxt"><p class="stagetag" style="margin:0 0 8px">준비물</p>'+
         '<p class="lead" style="margin:0 0 6px">집에서 <b style="color:var(--gold)">안 쓰는 새 물건</b> 하나를 포장해서 오세요.</p>'+
-        '<p class="muted" style="margin:0">그날 선물 사다리타기로 누구에게 갈지 정해집니다. 내게 쓸모없어도 상대는 즐거워할 수 있어요.</p></div>'+
+        '<p class="muted" style="margin:0">그날 선물 사다리타기로 누구에게 갈지 정해집니다. 내게 쓸모없어도 상대는 즐거워할 수 있어요.</p></div></div>'+
       '<div class="panel way rv"><p class="stagetag" style="margin:0 0 8px">오시는 길</p><ul>'+
         '<li><b>지하철</b> 8호선 수진역 2번 출구</li>'+
         '<li><b>주차</b> 집 앞 주차는 어려워요. 대중교통을 추천해요. 차로 오면 근처 공영주차장을 이용해 주세요.</li></ul>'+
